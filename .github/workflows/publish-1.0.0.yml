@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   publish:
-    if: github.repository == 'IronNestPlayer/Iron-Nest-Record-Mod-Reimagined' && github.event.before == 'e99b5b14a14873380cb714cb977ddd9fa152ec5b'
+    if: github.repository == 'IronNestPlayer/Iron-Nest-Record-Mod-Reimagined' && github.event.before == '8a8bfd5c3441f59702d5449846fd697a93177381'
     runs-on: ubuntu-latest
     steps:
       - name: Verify player ZIP and publish v1.0.0
@@ -16,7 +16,7 @@ jobs:
         run: |
           set -eu
           file=IronNest-Record-Mod-Reimagined-1.0.0.zip
-          gh api "repos/$GITHUB_REPOSITORY/contents/downloads/$file?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.raw+json" > "$file"
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/downloads/$file" -o "$file"
           echo "626fb2633595472d0b80a7ceb1529e9790de7da0f7d090de162d4ef7b376d196  $file" | sha256sum -c -
           unzip -tq "$file"
           unzip -p "$file" Reimagined-Docs/CHANGELOG.md > notes.md
