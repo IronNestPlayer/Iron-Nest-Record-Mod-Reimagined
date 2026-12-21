@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   publish:
-    if: github.repository == 'IronNestPlayer/Iron-Nest-Record-Mod-Reimagined' && github.before == '867044b5ad4ea78f93eaf732798e2766d1aa4a63'
+    if: github.repository == 'IronNestPlayer/Iron-Nest-Record-Mod-Reimagined' && github.event.before == 'e99b5b14a14873380cb714cb977ddd9fa152ec5b'
     runs-on: ubuntu-latest
     steps:
       - name: Verify player ZIP and publish v1.0.0
