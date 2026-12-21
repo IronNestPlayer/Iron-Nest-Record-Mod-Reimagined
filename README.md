@@ -1,0 +1,62 @@
+# Iron Nest Record Mod – Reimagined
+
+**v1.0.0** · Windows · MelonLoader · IRON NEST: Heavy Turret Simulator
+
+[**Download v1.0.0 for Windows**](https://github.com/IronNestPlayer/Iron-Nest-Record-Mod-Reimagined/raw/refs/heads/main/downloads/IronNest-Record-Mod-Reimagined-1.0.0.zip) · [Build instructions](BUILD.md)
+
+Bring your own music into the turret. Reimagined builds on [Custom Records by svr2kos2](https://www.nexusmods.com/ironnest/mods/15) and lets you decide when to load your vinyl collection.
+
+By default, the mod skips music imports during startup and menu transitions. Once you’re in a mission, look at the record stand and press **F8**. Your tracks appear as vinyl records you can pick up and play.
+
+Want another song halfway through a mission? Copy it into the music folder and press **F8** again. Only new tracks are imported. To remove a song, move its file out of the folder and use **Shift + F8** to rebuild. You can do both without restarting the game.
+
+## Two ways to load your collection
+
+| Keys | What happens |
+| --- | --- |
+| **F8** | Add new tracks. Keep the existing records where you put them. Retry files that previously failed to load. |
+| **Shift + F8** | Clear the custom records and recreate them from the current folder. Use after removing, renaming or editing tracks. |
+| **F9** | Write a report to `MelonLoader/Latest.log` with track names, positions and active states. |
+
+On laptops you may need to hold **Fn** as well. Stop playback and put down any custom record before a full rebuild.
+
+## Installation
+
+1. Install [MelonLoader](https://github.com/LavaGang/MelonLoader.Installer/releases/latest) for the Windows game. Launch once, then close the game.
+2. Download **IronNest-Record-Mod-Reimagined-1.0.0.zip** using the link above. The GitHub source download is for developers.
+3. In Steam, right-click IRON NEST and choose **Manage → Browse local files**.
+4. Extract the release beside the game executable. Merge the `Mods`, `UserLibs` and `UserData` folders. The required audio libraries are included.
+5. Start the game through Steam. Check for **Iron Nest Record Mod - Reimagined v1.0.0** in the MelonLoader log.
+
+**Upgrading from Custom Records or a test build?** Back up the existing mod and helper DLLs outside the game directory. Replace `Mods/IronNestFCS.CustomRecords.dll` and `UserLibs/NestRecords.Controls.dll` together. Keep your existing music and preferred `NestRecords.ini`. Use only one version at a time. Check before replacing shared libraries used by other mods.
+
+## Your first record
+
+1. Put a local MP3, WAV or FLAC file directly inside `UserData/CustomRecords`.
+2. Include embedded artwork or a matching JPG, JPEG or PNG alongside the audio. For example, use `My Song.mp3` and `My Song.jpg`. Tracks without artwork are skipped.
+3. Enter a mission and look at the original records. Press **F8** with the game in focus. Wait for the import to finish, then pick up your vinyl.
+
+**A brief pause is expected.** The game can stop responding while it decodes audio. Longer tracks and larger batches take more time. Adding a few tracks at once shortens each pause. A rebuild processes every eligible file again.
+
+## How scanning works
+
+- F8 scans on demand. Copying a file alone does not start an import.
+- The first scan in each scene loads all eligible songs. Subsequent scans skip successfully imported file paths, ignoring letter case. Replacing the contents of an existing file requires a rebuild.
+- A scene change clears the custom collection. Press F8 again in the new mission.
+- Adding artwork to a previously skipped track only requires another F8 scan.
+
+## Settings and troubleshooting
+
+The defaults in `UserData/NestRecords.ini` are a good starting point. Leave `DelaySeconds=-1` for manual loading. A value from 0 to 300 enables automatic attempts after each scene loads, including menus. Restart after changing this setting.
+
+`FirstOffset` and `Spacing` control horizontal placement. `Lift` and `Rise` control height. Values are in Unity units relative to the chosen original vinyl. Use Shift + F8 after editing placement. Different records can overlap or land out of reach.
+
+If a disc is missing, face the original records and press F9. Look for `[NestRecords]` and `[CustomRecords]` in `MelonLoader/Latest.log`. Check for missing artwork, skipped files and the tracked total. If a tracked record is inaccessible, put down any custom record and rebuild while looking at the stand.
+
+When reporting an issue, include your mission, MelonLoader version, track count and relevant log lines. Remove account IDs and personal paths before sharing logs publicly.
+
+## Uninstall
+
+Close the game and remove the mod DLL, controls DLL and optional INI. Keep your music. Remove CSCore and TagLibSharp only if no other mod uses them. To roll back, restore your matching backup files.
+
+[Credits and licences](CREDITS.md) · [Changes](CHANGELOG.md)

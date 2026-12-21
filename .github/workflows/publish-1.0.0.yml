@@ -1,0 +1,23 @@
+name: Publish Reimagined 1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-1.0.0.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'IronNestPlayer/Iron-Nest-Record-Mod-Reimagined' && github.before == '867044b5ad4ea78f93eaf732798e2766d1aa4a63'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify player ZIP and publish v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          file=IronNest-Record-Mod-Reimagined-1.0.0.zip
+          gh api "repos/$GITHUB_REPOSITORY/contents/downloads/$file?ref=$GITHUB_SHA" -H "Accept: application/vnd.github.raw+json" > "$file"
+          echo "626fb2633595472d0b80a7ceb1529e9790de7da0f7d090de162d4ef7b376d196  $file" | sha256sum -c -
+          unzip -tq "$file"
+          unzip -p "$file" Reimagined-Docs/CHANGELOG.md > notes.md
+          gh release create v1.0.0 "$file" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Iron Nest Record Mod – Reimagined v1.0.0" --notes-file notes.md

@@ -1,0 +1,22 @@
+IRON NEST RECORD MOD - REIMAGINED  |  1.0.0
+
+Requires Windows and MelonLoader. Close IRON NEST before installing.
+Back up any older Custom Records DLLs outside the game folder.
+
+Extract this ZIP beside Iron Nest Heavy Turret Simulator.exe.
+Merge matching folders. Keep only one version of the mod and preserve
+your existing music. If upgrading, keep your preferred NestRecords.ini.
+
+Add songs with cover art to UserData\CustomRecords.
+Start a mission and look at the original records.
+
+F8           Import new tracks, leaving existing records in place
+Shift + F8   Rebuild everything after removals or edits
+F9           Report record positions to MelonLoader\Latest.log
+
+Stop playback and put down your custom record before rebuilding.
+Wait for decoding to finish. The game can pause during import.
+In a new mission press F8 again.
+
+See Reimagined-Docs\README.md for details and troubleshooting.
+Based on Custom Records by svr2kos2. See Reimagined-Docs\CREDITS.md.
