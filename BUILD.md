@@ -17,3 +17,7 @@ The controls target .NET 6. The builder runs on .NET 8. The original input hash 
 ## Smoke test
 
 Load one record in Calibration Fire. Add a second file and press F8. Verify that the first vinyl stays put and F9 lists both. A second scan should report zero new candidates. Move one file out, stop playback, put down the record and press Shift + F8. Verify F9 lists one disc. Change scenes to confirm the manual mode resets.
+
+## Building the 1.2.1 session-persistence update
+
+The original instructions above apply to v1.0.0. For v1.2.1 use `src/SessionPersistence/` and the .NET 6 SDK. Build `Controls/NestRecords.Controls.csproj` and `Patcher/Patcher.csproj` with `--configfile NuGet.Config`, setting `-p:GameDir` to your installed game path if needed. Run the patcher with three arguments: the exact Incremental Records Test2 mod DLL (SHA-256 is pinned in `Patcher/Program.cs`), the updated controls DLL, and a new output mod DLL. The patcher refuses a different input layout. This version is not built from the v1.0.0 release DLL. Do not modify original game files. For validation, run the `SmokeTest` console project against the release ZIP's two-DLL layout or adjust its helper reference to your staged Controls DLL. See the current release README for details.
