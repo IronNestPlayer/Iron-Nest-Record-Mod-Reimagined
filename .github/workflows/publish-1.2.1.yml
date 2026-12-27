@@ -1,0 +1,30 @@
+name: Publish Reimagined session-persistence builds
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-1.2.1.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'IronNestPlayer/Iron-Nest-Record-Mod-Reimagined' && github.event.before == '957caa343200d36ca3c1f0693635c756975709bc'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify release archives and publish exact versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          base="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/957caa343200d36ca3c1f0693635c756975709bc"
+          f20="IronNest-ReimaginedRecords-1.2.0-SessionPersistence.zip"
+          f21="IronNest-ReimaginedRecords-1.2.1-SessionPersistence.zip"
+          curl -fsSL --retry 3 "$base/downloads/$f20" -o "$f20"
+          curl -fsSL --retry 3 "$base/downloads/$f21" -o "$f21"
+          echo "30baece91082d9c9ff12d40d1cb838a6ab018d61f7833930339d3be7b7d9e1fb  $f20" | sha256sum -c -
+          echo "715696fa90988b3b70cc6bb6a974a33b54bfd6cddac110db8374afa0e1bbe1a4  $f21" | sha256sum -c -
+          unzip -tq "$f20"
+          unzip -tq "$f21"
+          curl -fsSL --retry 3 "$base/docs/releases/v1.2.0.md" -o notes20.md
+          curl -fsSL --retry 3 "$base/docs/releases/v1.2.1.md" -o notes21.md
+          gh release create v1.2.0 "$f20" --repo "$GITHUB_REPOSITORY" --target "957caa343200d36ca3c1f0693635c756975709bc" --title "Iron Nest Record Mod – Reimagined v1.2.0 (archived)" --notes-file notes20.md --prerelease
+          gh release create v1.2.1 "$f21" --repo "$GITHUB_REPOSITORY" --target "957caa343200d36ca3c1f0693635c756975709bc" --title "Iron Nest Record Mod – Reimagined v1.2.1" --notes-file notes21.md --latest
