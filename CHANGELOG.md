@@ -20,6 +20,22 @@ The publication revision of v1.2.0, with internal mod version 1.2.1 and refreshe
 
 **Installation:** Two-DLL upgrade; replace both matching DLLs. Fresh installations need the original v1.0.0 base release's audio dependencies and config. Keep your own songs and settings. Close the game before upgrading. This initial build is archived; use v1.2.1 for current downloads.
 
+## 1.1.0 Test 1 — historical compatibility test
+
+This is the original archived Test 1 ZIP, unchanged. Its documentation describes the original private compatibility test; it is being made available publicly for historical reference, not as a recommended or verified stable build. It predates session persistence.
+
+- Runtime version diagnostics and game record member probing.
+- Support for field/property record-audio assignment; improved template selection and bounded searches.
+- Managed lifecycle exception guards and incomplete-clone cleanup where possible.
+- Adjustable per-track and per-collection decoded PCM limits.
+- Preserved F8 incremental import, Shift+F8 rebuild and F9 diagnostics.
+
+The original package passed simulated logic and binding tests. It was not verified in the live game with MelonLoader 0.7.5 at the time; native and loader-level crashes remain possible. This build still resets records on scene changes.
+
+**Use v1.2.1 for the current session-persistence update.** If testing an older version, close the game and back up both mod DLLs outside the game folder. Do not install multiple copies or overwrite shared dependencies unnecessarily. The ZIP contains its original documentation and licensing notices.
+
+SHA-256: `fd9a7130000c8c28dab0effd7104a289d0182a783c9baa0fd5bccbf73d958a42`
+
 ## 1.0.0 — First public release of Reimagined
 
 Based on Custom Records 1.0.3 by svr2kos2. Reimagined has its own version numbering.

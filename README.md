@@ -67,4 +67,4 @@ Close the game and remove the mod DLL, controls DLL and optional INI. Keep your 
 
 Decoded PCM remains in RAM until Shift+F8 or game exit. The first import still costs time and memory. Use F9 before and after moving to another mission: the decode count should stay unchanged for previously imported tracks. The live count should recover once the mission is active. Back up both DLLs before upgrading. No game assemblies are modified.
 
-[Previous versions](downloads/) · [Release history](https://github.com/IronNestPlayer/Iron-Nest-Record-Mod-Reimagined/releases)
+[Previous versions](downloads/) · [Historical 1.1.0 Test1 prerelease](https://github.com/IronNestPlayer/Iron-Nest-Record-Mod-Reimagined/releases/tag/v1.1.0-test1) · [Release history](https://github.com/IronNestPlayer/Iron-Nest-Record-Mod-Reimagined/releases)
