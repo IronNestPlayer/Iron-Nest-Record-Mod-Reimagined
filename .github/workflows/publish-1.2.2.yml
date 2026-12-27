@@ -1,0 +1,28 @@
+name: Publish validated Reimagined 1.2.2
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-1.2.2.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'IronNestPlayer/Iron-Nest-Record-Mod-Reimagined' && github.event.before == 'ceec47e8b0db5b7db8b0ff6d600c8bb40f0e9876'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify release ZIP and publish v1.2.2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          base="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/ceec47e8b0db5b7db8b0ff6d600c8bb40f0e9876"
+          file="IronNest-ReimaginedRecords-1.2.2.zip"
+          curl -fsSL --retry 3 "$base/downloads/$file" -o "$file"
+          echo "29e8a2b562030992e6a19fb3c522bbcfabd68ef32eb38806594527279a57912c  $file" | sha256sum -c -
+          unzip -tq "$file"
+          unzip -p "$file" Mods/IronNestFCS.CustomRecords.dll > mod.dll
+          unzip -p "$file" UserLibs/NestRecords.Controls.dll > controls.dll
+          echo "c6953d3eb1515446cc52cd9fad886d3fb3fd7e66fe51d72290d002ee9ad088fd  mod.dll" | sha256sum -c -
+          echo "60d5150e48554e41a1df3408cfdb42c6f51586de8725e9b849ab32bf39625474  controls.dll" | sha256sum -c -
+          curl -fsSL --retry 3 "$base/docs/releases/v1.2.2.md" -o notes.md
+          gh release create v1.2.2 "$file" --repo "$GITHUB_REPOSITORY" --target "ceec47e8b0db5b7db8b0ff6d600c8bb40f0e9876" --title "Iron Nest Record Mod – Reimagined v1.2.2" --notes-file notes.md --latest
