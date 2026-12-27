@@ -188,6 +188,22 @@ public static class Controls
         return e.Texture;
     }
 
+    // Instantiate under the original record's moving Drag Surface before native Awake/OnEnable.
+    // The prior root-level clone survived scene loads but did not follow the turret.
+    public static GameObject CreateAttachedClone(GameObject template)
+    {
+        if (template == null) throw new ArgumentNullException(nameof(template));
+        var parent = template.transform.parent;
+        if (parent != null && parent.GetComponent<DragSurface>() != null)
+        {
+            var clone = UObj.Instantiate(template, parent, true);
+            Log("Created record under native Drag Surface: " + parent.name);
+            return clone;
+        }
+        Log("WARNING: record template has no direct Drag Surface parent; using original root placement.");
+        return UObj.Instantiate(template);
+    }
+
     public static void PlaceInTemplateScene(GameObject clone, GameObject template)
     {
         try
@@ -195,6 +211,9 @@ public static class Controls
             // Root objects only. Do not detach existing records or create global DDOL objects.
             if (clone == null || template == null) return;
             var destination = template.scene;
+            var parent = template.transform.parent;
+            if (parent != null && parent.GetComponent<DragSurface>() != null && clone.transform.parent != parent)
+                clone.transform.SetParent(parent, true);
             if (destination.IsValid() && destination.isLoaded && clone.scene.handle != destination.handle && clone.transform.parent == null)
                 SceneManager.MoveGameObjectToScene(clone, destination);
         }
@@ -227,7 +246,7 @@ public static class Controls
         if (Valid(e.Texture)) e.Texture.hideFlags |= HideFlags.DontUnloadUnusedAsset;
         e.Disk = disk; e.Imported = true; e.Attempted = false;
         if (restored) restoredCount++;
-        Log($"{(restored ? "Restored" : "Registered")} {Path.GetFileName(file)} in scene '{disk.scene.name}', slot {e.Slot}.");
+        Log($"{(restored ? "Restored" : "Registered")} {Path.GetFileName(file)} in scene '{disk.scene.name}', slot {e.Slot}; {Placement(disk)}.");
     }
 
     private static void DestroyOwned(UObj obj) { try { if (Valid(obj)) UObj.Destroy(obj); } catch (Exception ex) { Log("Asset cleanup: " + ex.Message); } }
@@ -263,12 +282,22 @@ public static class Controls
         Log("Session cache cleared.");
     }
 
+    private static string Placement(GameObject disk)
+    {
+        try
+        {
+            var tr = disk.transform;
+            return $"parent={(tr.parent != null ? tr.parent.name : "<root>")}; local={tr.localPosition}; world={tr.position}";
+        }
+        catch { return "placement unavailable"; }
+    }
+
     public static void Report(IList disks, bool done)
     {
         long pcmBytes = Entries.Values.Sum(e => 4L * (e.Samples?.LongLength ?? 0L));
         Log($"Scene={scene}; imported={ImportedCount}; live={LiveCount}; missing={ImportedCount-LiveCount}; PCM~{pcmBytes/1048576.0:F1} MiB; decodes={decodeCount}; cacheHits={audioCacheHits}; restored={restoredCount}; tracked={disks.Count}; done={done}.");
         foreach (var e in Entries.Values.Where(e => e.Imported).OrderBy(e => e.Slot))
-            Log($"Slot {e.Slot + 1}: {Path.GetFileName(e.Path)} | {(Live(e.Disk) ? e.Disk.scene.name + " / " + (e.Disk.activeInHierarchy ? "active" : "inactive") : "missing; cached")}");
+            Log($"Slot {e.Slot + 1}: {Path.GetFileName(e.Path)} | {(Live(e.Disk) ? e.Disk.scene.name + " / " + (e.Disk.activeInHierarchy ? "active" : "inactive") + " / " + Placement(e.Disk) : "missing; cached")}");
     }
 
     public static void Arm() { armed = true; reported = false; start = Now - Math.Max(0, delay); if (mode == ImportMode.None) mode = ImportMode.Scan; }
@@ -321,3 +350,4 @@ public static class Controls
         catch (Exception ex) { if (!failed) Log("Persistence control error: " + ex); failed = true; return 0; }
     }
 }
+

@@ -1,22 +1,26 @@
-IRON NEST RECORD MOD - REIMAGINED  |  1.0.0
+IRON NEST RECORD MOD - REIMAGINED | 1.2.2
 
-Requires Windows and MelonLoader. Close IRON NEST before installing.
-Back up any older Custom Records DLLs outside the game folder.
+Windows / MelonLoader 0.7.5. Close IRON NEST before installing.
+Back up both old Custom Records DLLs outside the game folder.
+For a fresh install, install the v1.0.0 base package first for CSCore,
+TagLibSharp and the default configuration.
 
-Extract this ZIP beside Iron Nest Heavy Turret Simulator.exe.
-Merge matching folders. Keep only one version of the mod and preserve
-your existing music. If upgrading, keep your preferred NestRecords.ini.
+From the v1.2.2 update ZIP replace BOTH matching files:
+  Mods\IronNestFCS.CustomRecords.dll
+  UserLibs\NestRecords.Controls.dll
 
-Add songs with cover art to UserData\CustomRecords.
-Start a mission and look at the original records.
+Keep your existing music, NestRecords.ini, and shared audio libraries.
+Do not copy the Source folder into the game. Keep only one mod version.
 
-F8           Import new tracks, leaving existing records in place
-Shift + F8   Rebuild everything after removals or edits
-F9           Report record positions to MelonLoader\Latest.log
+Add songs with embedded or sidecar cover art to UserData\CustomRecords.
+Start a mission and face the native record surface.
 
-Stop playback and put down your custom record before rebuilding.
-Wait for decoding to finish. The game can pause during import.
-In a new mission press F8 again.
+F8           Import new or missing tracks; once per session is enough
+Shift + F8   Clear/rebuild after removals or edits
+F9           Report cache, decodes, position and parent to MelonLoader\Latest.log
 
-See Reimagined-Docs\README.md for details and troubleshooting.
-Based on Custom Records by svr2kos2. See Reimagined-Docs\CREDITS.md.
+Stop playback and put the disc down before rebuilding. The first import
+may briefly pause the game. Cached PCM occupies RAM until rebuild or exit.
+The records now remain attached to the moving native surface.
+
+See README.md, CHANGELOG.md and CREDITS.md. Based on Custom Records by svr2kos2.

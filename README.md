@@ -1,10 +1,10 @@
 # Iron Nest Record Mod – Reimagined
 
-**v1.2.1 — Session Persistence (MelonLoader 0.7.5)** · Windows · MelonLoader · IRON NEST: Heavy Turret Simulator
+**v1.2.2 — Session Persistence (MelonLoader 0.7.5)** · Windows · MelonLoader · IRON NEST: Heavy Turret Simulator
 
-[**Download v1.2.1 update**](https://github.com/IronNestPlayer/Iron-Nest-Record-Mod-Reimagined/raw/refs/heads/main/downloads/IronNest-ReimaginedRecords-1.2.1-SessionPersistence.zip) · [v1.0.0 base installer](https://github.com/IronNestPlayer/Iron-Nest-Record-Mod-Reimagined/raw/refs/heads/main/downloads/IronNest-Record-Mod-Reimagined-1.0.0.zip) · [Build instructions](BUILD.md)
+[**Download v1.2.2 update**](https://github.com/IronNestPlayer/Iron-Nest-Record-Mod-Reimagined/raw/refs/heads/main/downloads/IronNest-ReimaginedRecords-1.2.1-SessionPersistence.zip) · [v1.0.0 base installer](https://github.com/IronNestPlayer/Iron-Nest-Record-Mod-Reimagined/raw/refs/heads/main/downloads/IronNest-Record-Mod-Reimagined-1.0.0.zip) · [Build instructions](BUILD.md)
 
-**Testing status:** The two-DLL update was built against the local game and MelonLoader 0.7.5 and passed an isolated PCM-cache test. Live mission-transition playback has not yet been verified.
+**Testing status:** Built against the local Windows game and MelonLoader 0.7.5. The player confirmed the v1.2.2 test build fixed the disc placement and mission-persistence issue. The public package retains the identical tested DLLs. Behaviour on other game or loader versions may vary.
 
 Bring your own music into the turret. Reimagined builds on [Custom Records by svr2kos2](https://www.nexusmods.com/ironnest/mods/15) and lets you decide when to load your vinyl collection.
 
@@ -18,7 +18,7 @@ Want another song halfway through a mission? Copy it into the music folder and p
 | --- | --- |
 | **F8** | Add new tracks. Keep the existing records where you put them. Retry files that previously failed to load. |
 | **Shift + F8** | Clear the custom records and session audio cache, then recreate them from the current folder. Use after removing, renaming or editing tracks. |
-| **F9** | Write a report to `MelonLoader/Latest.log` with imported/live/missing counts, decode and cache-hit counters, restored discs and estimated PCM memory. |
+| **F9** | Write a report to `MelonLoader/Latest.log` with imported/live/missing counts, decode and cache-hit counters, restored discs, estimated PCM memory, and each disc's parent/local/world coordinates. |
 
 On laptops you may need to hold **Fn** as well. Stop playback and put down any custom record before a full rebuild.
 
@@ -27,8 +27,8 @@ On laptops you may need to hold **Fn** as well. Stop playback and put down any c
 1. Install [MelonLoader](https://github.com/LavaGang/MelonLoader.Installer/releases/latest) for the Windows game. Launch once, then close the game.
 2. For a fresh installation, download the v1.0.0 base installer and extract it beside the game executable. This installs the audio libraries and default configuration.
 3. In Steam, right-click IRON NEST and choose **Manage → Browse local files**.
-4. Download the v1.2.1 update. Copy its `Mods/IronNestFCS.CustomRecords.dll` and `UserLibs/NestRecords.Controls.dll` into the matching folders, replacing both old DLLs together. Do not copy the `Source` folder into the game.
-5. Start the game through Steam. Check the MelonLoader log for version **1.2.1**.
+4. Download the v1.2.2 update. Copy its `Mods/IronNestFCS.CustomRecords.dll` and `UserLibs/NestRecords.Controls.dll` into the matching folders, replacing both old DLLs together. Do not copy the `Source` folder into the game.
+5. Start the game through Steam. Check the MelonLoader log for version **1.2.2**.
 
 **Upgrading from Custom Records or a test build?** Back up the existing mod and helper DLLs outside the game directory. Replace `Mods/IronNestFCS.CustomRecords.dll` and `UserLibs/NestRecords.Controls.dll` together. Keep your existing music and preferred `NestRecords.ini`. Use only one version at a time. Check before replacing shared libraries used by other mods.
 
@@ -44,7 +44,7 @@ On laptops you may need to hold **Fn** as well. Stop playback and put down any c
 
 - F8 scans on demand. Copying a file alone does not start an import.
 - The first scan of the session loads eligible songs. Subsequent scans skip successfully imported live records, ignoring letter case. Replacing the contents of an existing file requires a rebuild.
-- Normal scene changes no longer clear the session cache. Missing physical records are automatically restored in an active mission, reusing decoded PCM, artwork and surviving audio clips.
+- Normal scene changes no longer clear the session cache. Missing physical records are automatically restored in an active mission, reusing decoded PCM, artwork and surviving audio clips. New discs are cloned under the native record Drag Surface so they move with the turret rather than remaining at old world coordinates.
 - Adding artwork to a previously skipped track only requires another F8 scan.
 
 ## Settings and troubleshooting

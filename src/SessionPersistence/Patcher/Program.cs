@@ -70,6 +70,14 @@ var cacheCover = H("BuildCoverCached");
 Insert(disk, cover, I(Ldarg_2));
 AddDelegate(disk, cover, originalCover, cacheCover.Parameters[2].ParameterType);
 ReplaceCall(disk, cover, cacheCover);
+// Preserve the native Drag Surface hierarchy: instantiate as a sibling, not a world-space root.
+// The original importer immediately detached the new disc; neutralize just that instruction block.
+ReplaceCall(disk, At(disk, 0xa6), H("CreateAttachedClone"));
+foreach (var off in new[] { 0xba, 0xbc, 0xc1, 0xc2, 0xc3 })
+{
+    var ins = At(disk, off);
+    ins.OpCode = Nop; ins.Operand = null;
+}
 // Native scene ownership follows the original record, without making detached DDOL objects.
 Insert(disk, At(disk, 0xc8), IVar(Ldloc, disk.Body.Variables[4]), I(Ldarg_1), IMethod(Call, H("PlaceInTemplateScene")));
 // If the cached native clip survives, skip constructing a new TrackPlayback/callback/AudioClip.
@@ -91,9 +99,10 @@ foreach (var method in new[]{scene,deinit,update,batch,side,disk})
     if (method.Body.MaxStackSize < 16) method.Body.MaxStackSize = 16;
 }
 var info=m.Assembly.CustomAttributes.Single(x=>x.AttributeType.FullName=="MelonLoader.MelonInfoAttribute");
-info.ConstructorArguments[2]=new CustomAttributeArgument(m.TypeSystem.String,"1.2.1");
+info.ConstructorArguments[2]=new CustomAttributeArgument(m.TypeSystem.String,"1.2.2");
 Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(args[2]))!);
 m.Write(args[2]);
-Console.WriteLine("Patched Test2 -> Reimagined Records 1.2.1 (session persistence).");
+Console.WriteLine("Patched Test2 -> Reimagined Records 1.2.2 (session persistence).");
+
 
 

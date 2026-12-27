@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
     <AssemblyName>NestRecords.Controls</AssemblyName>
-    <Version>1.2.1</Version><AssemblyVersion>0.0.0.0</AssemblyVersion>
+    <Version>1.2.2</Version><AssemblyVersion>0.0.0.0</AssemblyVersion>
     <Nullable>disable</Nullable>
     <PlatformTarget>x64</PlatformTarget>
     <ImplicitUsings>disable</ImplicitUsings>
@@ -19,5 +19,6 @@
     <Reference Include="UnityEngine.AudioModule"><HintPath>$(InteropDir)\UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 </Project>
+
 
 
